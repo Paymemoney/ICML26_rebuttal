@@ -2,13 +2,13 @@ We sincerely thank Reviewer JiGZ for the constructive feedback. We address each 
 
 **W1 (M1): Two-layer theory vs deep architectures.**
 
-Fully analyzing multi-layer networks remains mathematically challenging, as cross-layer interactions create complex, often intractable dynamics. Feature learning theory (Allen-Zhu & Li 2023; Jelassi et al. 2022; Cao et al. 2022) deliberately uses simplified architectures to capture **common phenomena** in representation learning, rather than to reproduce every implementation detail. Despite their simplicity, such models have repeatedly shown that early learned features and noise can strongly influence downstream performance, even in deep networks. This explains why shallow analyses remain informative: they isolate core principles of signal learning, noise memorization, and transfer quality that extend to more complex architectures, though in forms harder to characterize with full mathematical rigor. Our real-data experiments on ResNet, VGG, ViT, and MobileNet (Section 7) confirm these mechanisms manifest consistently across architectures. We have added a discussion to the revision.
+Fully analyzing multi-layer networks remains mathematically challenging, as cross-layer interactions create complex, often intractable dynamics. Feature learning theory (Allen-Zhu & Li 2023; Jelassi et al. 2022; Cao et al. 2022) deliberately uses simplified architectures to capture **common phenomena** in representation learning, rather than to reproduce every implementation detail. Despite their simplicity, such models have repeatedly shown that early learned features and noise can strongly influence downstream performance, even in deep networks. This explains why shallow analyses remain informative: they isolate core principles of signal learning, noise memorization, and transfer quality that extend to more complex architectures, though in forms harder to characterize with full mathematical rigor. Our real-data experiments on ResNet, VGG, ViT, and MobileNet (Section 7) confirm these mechanisms manifest consistently across architectures. We provide a detailed discussion below.
 
 **W2 (m1): Limited experimental scale.**
 
 As a theory-focused paper, our experiments already cover 4 architectures (ResNet/VGG/ViT/MobileNet), 3 task types (classification/segmentation/NLP), and both positive and negative transfer. We are happy to add specific ablations upon request.
 
-**W3 (m2): Typos.** We will fix all identified errors in the revision: "two questions" → "three questions" (l.55), Theorem 4.3 cross-reference, Figure 2 colorbar annotation, and l.100 missing word.
+**W3 (m2): Typos.** We acknowledge the following errors: "two questions" → "three questions" (l.55), Theorem 4.3 cross-reference, Figure 2 colorbar annotation, and l.100 missing word.
 
 **Q-J1: Can the mechanisms extend to deeper architectures?**
 

@@ -2,7 +2,7 @@ We sincerely thank Reviewer 6TSm for the thoughtful feedback. We address each po
 
 **W1 (M1): Two-layer theory vs deep architectures.**
 
-We appreciate this concern. Fully analyzing multi-layer networks is mathematically challenging due to cross-layer interactions. Feature learning theory (Allen-Zhu & Li 2023; Jelassi et al. 2022; Cao et al. 2022) deliberately uses simplified models to capture universal phenomena — signal learning, noise memorization, and transfer quality — rather than to reproduce every practical detail. Despite their simplicity, such models have repeatedly shown that these principles strongly influence downstream performance even in deep networks. Our real-data experiments on ResNet, VGG, ViT, and MobileNet (Section 7) confirm the mechanisms hold across architectures. We have added a discussion in the revision.
+We appreciate this concern. Fully analyzing multi-layer networks is mathematically challenging due to cross-layer interactions. Feature learning theory (Allen-Zhu & Li 2023; Jelassi et al. 2022; Cao et al. 2022) deliberately uses simplified models to capture universal phenomena — signal learning, noise memorization, and transfer quality — rather than to reproduce every practical detail. Despite their simplicity, such models have repeatedly shown that these principles strongly influence downstream performance even in deep networks. Our real-data experiments on ResNet, VGG, ViT, and MobileNet (Section 7) confirm the mechanisms hold across architectures. We provide a detailed discussion below.
 
 **W2 (M3): Practical identification of signal-active weights.**
 
@@ -10,7 +10,7 @@ Theorem 4.5 defines signal-active weights via $\langle \mathbf{w}_{j,r}, \mathbf
 
 **W3 (m3): Noise model assumptions.**
 
-Two perspectives: (1) *Real-data:* Our signal/noise decomposition abstracts the structure in real data — e.g., discriminative features (signal) vs background clutter (noise) in image classification. Real features have varying correlation and non-Gaussianity; our model captures the core transfer mechanism rather than every statistical detail. (2) *Synthetic validation:* We tested under t-distribution (df=5) and AR(1) correlated noise ($\rho=0.3$) (Figure 7 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf)). The monotonic scaling behavior — transfer benefit increasing with $N_1$ and $\|\mathbf{u}\|_2$ — is preserved. Non-Gaussian/correlated noise changes constant factors but not the leading-order scaling. We have added this discussion.
+Two perspectives: (1) *Real-data:* Our signal/noise decomposition abstracts the structure in real data — e.g., discriminative features (signal) vs background clutter (noise) in image classification. Real features have varying correlation and non-Gaussianity; our model captures the core transfer mechanism rather than every statistical detail. (2) *Synthetic validation:* We tested under t-distribution (df=5) and AR(1) correlated noise ($\rho=0.3$) (Figure 7 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf)). The monotonic scaling behavior — transfer benefit increasing with $N_1$ and $\|\mathbf{u}\|_2$ — is preserved. Non-Gaussian/correlated noise changes constant factors but not the leading-order scaling. We discuss this point below.
 
 **W4 (m6): Cross-modal transfer.**
 

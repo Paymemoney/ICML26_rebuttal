@@ -8,7 +8,7 @@ Following Kou et al. (ICML 2023, "Benign Overfitting in Two-Layer ReLU CNNs"), w
 
 **W2 (M1): Two-layer theory vs deep architectures.**
 
-A full theoretical treatment of multi-layer networks remains challenging due to cross-layer interactions. Feature learning theory (Allen-Zhu & Li 2023; Jelassi et al. 2022) deliberately uses simplified models to isolate universal principles that extend to deeper architectures. Our real-data experiments (Section 7) on ResNet, VGG, ViT, and MobileNet confirm these principles hold across architectures. We have added a discussion in the revision.
+A full theoretical treatment of multi-layer networks remains challenging due to cross-layer interactions. Feature learning theory (Allen-Zhu & Li 2023; Jelassi et al. 2022) deliberately uses simplified models to isolate universal principles that extend to deeper architectures. Our real-data experiments (Section 7) on ResNet, VGG, ViT, and MobileNet confirm these principles hold across architectures. We provide a detailed discussion below.
 
 **W3 (m2): Typos.** All fixed: "two questions" → "three" (l.55), Theorem 4.3 cross-reference, Figure 2 colorbar, l.100.
 
@@ -22,4 +22,4 @@ A full theoretical treatment of multi-layer networks remains challenging due to 
 
 **Q-g2: More experimental details?**
 
-**A:** We will add detailed experimental settings (downsampling strategy, optimizer, learning rate schedule, etc.) in the revision appendix.
+**A:** We provide additional experimental details in the supplementary material.
