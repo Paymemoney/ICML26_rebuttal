@@ -6,7 +6,7 @@ We appreciate this concern. A full theoretical treatment of multi-layer networks
 
 **W2 (M3): Practical identification of signal-active weights.**
 
-Theorem 4.5 defines signal-active weights as $\langle \mathbf{w}_{j,r}, \mathbf{u}+\mathbf{v}_1 \rangle > 0$, but the shared signal $\mathbf{u}$ is a **latent quantity** not directly observable. We tested an activation proxy on CIFAR-10/ResNet18 (Table 1 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf)): with a moderately trained upstream model, top-$k$ high-activation filters outperform bottom-$k$ at small $k$, confirming a subset of filters carries more transferable features. However, with stronger upstream models, the advantage reverses — high-activation filters specialize to $\mathbf{v}_1$ (task-specific) rather than $\mathbf{u}$ (shared). This motivates multi-task selection strategies (e.g., Wang et al. 2022) to disentangle $\mathbf{u}$ from $\mathbf{v}_1$. Details in the revision.
+Theorem 4.5 defines signal-active weights as $\langle \mathbf{w}_{j,r}, \mathbf{u}+\mathbf{v}_1 \rangle > 0$, but the shared signal $\mathbf{u}$ is a **latent quantity** not directly observable. We tested an activation proxy on CIFAR-10/ResNet18 (Table 1 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf)): with a moderately trained upstream model, top-$k$ high-activation filters outperform bottom-$k$ at small $k$, confirming a subset of filters carries more transferable features. Details in the revision.
 
 **W3 (m1): Experimental scale.** Our experiments cover 4 architectures, 3 task types, and both positive/negative transfer. We are happy to add specific ablations.
 

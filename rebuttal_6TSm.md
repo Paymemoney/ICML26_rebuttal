@@ -6,7 +6,7 @@ We appreciate this concern. Fully analyzing multi-layer networks is mathematical
 
 **W2 (M3): Practical identification of signal-active weights.**
 
-Theorem 4.5 defines signal-active weights via $\langle \mathbf{w}_{j,r}, \mathbf{u}+\mathbf{v}_1 \rangle > 0$, but the shared signal $\mathbf{u}$ is a **latent quantity** not directly observable. We tested an activation proxy with selective transfer on CIFAR-10/ResNet18 (Table 1 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf)). With a moderately trained upstream model, top-$k$ high-activation filters outperform bottom-$k$ at small $k$. However, with stronger upstream models, the relationship reverses — high-activation filters specialize to $\mathbf{v}_1$ (task-specific) rather than $\mathbf{u}$ (shared). This highlights the challenge of disentangling $\mathbf{u}$ from $\mathbf{v}_1$ with single-task data, and motivates multi-task approaches like Wang et al. (2022).
+Theorem 4.5 defines signal-active weights via $\langle \mathbf{w}_{j,r}, \mathbf{u}+\mathbf{v}_1 \rangle > 0$, but the shared signal $\mathbf{u}$ is a **latent quantity** not directly observable. We tested an activation proxy with selective transfer on CIFAR-10/ResNet18 (Table 1 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf)). With a moderately trained upstream model, top-$k$ high-activation filters outperform bottom-$k$ at small $k$.
 
 **W3 (m3): Noise model assumptions.**
 
