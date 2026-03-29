@@ -1,29 +1,25 @@
-We sincerely thank Reviewer 6TSm for the thoughtful feedback. We address each point below. New figures are in the [supplementary material](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf).
+We sincerely thank you for the thoughtful feedback. We address each point below. New figures and tables are in the [supplementary material](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf).
 
-**W1 (M1): Two-layer theory vs deep architectures.**
+**W1: Limited formal extension from the two-layer theory to deep architectures.**
 
-We appreciate this concern. Fully analyzing multi-layer networks is mathematically challenging due to cross-layer interactions. Feature learning theory (Allen-Zhu & Li 2023; Jelassi et al. 2022; Cao et al. 2022) deliberately uses simplified models to capture universal phenomena — signal learning, noise memorization, and transfer quality — rather than to reproduce every practical detail. Despite their simplicity, such models have repeatedly shown that these principles strongly influence downstream performance even in deep networks. Our real-data experiments on ResNet, VGG, ViT, and MobileNet (Section 7) confirm the mechanisms hold across architectures. We provide a detailed discussion below.
+Our formal proofs remain specific to the two-layer setting. What we expect to extend is the qualitative mechanism: signal amplification through inherited weights, norm growth as a source of negative transfer, and the fact that only a subset of inherited filters are transfer-useful. These mechanisms are supported empirically in Section 7 across ResNet, VGG, ViT, and MobileNet, but we do not claim a formal theorem for residual or Transformer dynamics.
 
-**W2 (M3): Practical identification of signal-active weights.**
+**W2: Idealized Gaussian/orthogonal noise assumptions.**
 
-Theorem 4.5 defines signal-active weights via $\langle \mathbf{w}_{j,r}, \mathbf{u}+\mathbf{v}_1 \rangle > 0$, but the shared signal $\mathbf{u}$ is a **latent quantity** not directly observable. We tested an activation proxy with selective transfer on CIFAR-10/ResNet18 (Table 1 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf)). With a moderately trained upstream model, top-$k$ high-activation filters outperform bottom-$k$ at small $k$.
+We agree this assumption is stylized. To test robustness, we added synthetic experiments with non-Gaussian and correlated noise (t-distribution and AR(1) noise; Figure 7 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf)). The same monotonic trends with $N_1$ and $\|\mathbf{u}\|_2$ persist, suggesting that the qualitative phase transition is robust, while exact constants depend on the noise model.
 
-**W3 (m3): Noise model assumptions.**
+**W3: Limited practical guidance for identifying signal-active weights.**
 
-Two perspectives: (1) *Real-data:* Our signal/noise decomposition abstracts the structure in real data — e.g., discriminative features (signal) vs background clutter (noise) in image classification. Real features have varying correlation and non-Gaussianity; our model captures the core transfer mechanism rather than every statistical detail. (2) *Synthetic validation:* We tested under t-distribution (df=5) and AR(1) correlated noise ($\rho=0.3$) (Figure 7 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf)). The monotonic scaling behavior — transfer benefit increasing with $N_1$ and $\|\mathbf{u}\|_2$ — is preserved. Non-Gaussian/correlated noise changes constant factors but not the leading-order scaling. We discuss this point below.
-
-**W4 (m6): Cross-modal transfer.**
-
-Our theory's core condition is shared signal structure ($\mathbf{u}$) between tasks, independent of data modality. Cross-modal transfer (e.g., audio→text) applies when underlying representation spaces share structure. Formally extending to cross-modal settings requires additional representation alignment assumptions, which we identify as valuable future work.
+We now make this bridge more explicit. A practical approximation is to compute filter-wise scores on downstream data, rank filters, and transfer only the top-$k$. In the CIFAR-10/ResNet18 stage-1 setting, Table 1 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf) shows that top-activation filters outperform bottom-$k$ and random-$k$ at small $k$, while Table 4 shows that top-$k$ filters selected by downstream gradient or activation magnitude outperform random selection at small-to-moderate $k$ (e.g., gradient 86.6 vs.\ random 85.0 $\pm$ 0.43 at $k{=}10\%$; activation 87.4 at $k{=}30\%$). This is not a full production algorithm, but it provides a concrete practical proxy for the theoretical notion of signal-active weights.
 
 **Q-6T1: Evidence for extension to residual/Transformer architectures?**
 
-**A:** Our real-data experiments (Section 7) include both ResNet (with residual connections) and ViT/DeiT (Transformer). The theoretical predictions — positive transfer with sufficient shared signal, negative transfer under mismatched tasks — hold consistently across all architectures. Additionally, a new norm-scaling experiment on ResNet18 (Figure 4 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf)) shows a clear inverted-U between weight norm and downstream accuracy, qualitatively validating Proposition 4.4 in deep networks.
+**A:** Preliminary evidence comes from both Section 7 and new supplementary experiments. ResNet results cover residual connections; ViT/DeiT results cover Transformer-style architectures. We also added a norm-scaling experiment on ResNet18 (Figure 4 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf)) showing an inverted-U relation between inherited weight norm and downstream accuracy, qualitatively matching Proposition 4.4. Our current claim is therefore qualitative extension plus empirical support, not a formal deep-network proof.
 
 **Q-6T2: Cross-modal transfer applicability?**
 
-**A:** See W4 above. The theory applies whenever shared signal structure exists, regardless of modality. Formal cross-modal extension requires additional alignment assumptions.
+**A:** We expect the mechanism to transfer whenever source and target share an aligned representation carrying common signal. In that sense, cross-modal transfer is conceptually possible, but a formal extension would require additional assumptions on how the modalities are represented and aligned. We therefore view cross-modal transfer as a plausible but currently unproved extension.
 
 **Q-6T3: Correlated/non-Gaussian noise?**
 
-**A:** See W3 above. Experiments confirm scaling behavior is robust to noise model choice (Figure 7 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf)).
+**A:** Yes. Figure 7 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf) tests correlated and non-Gaussian noise and preserves the same qualitative scaling behavior. This suggests the conclusions about when transfer helps or hurts are robust beyond the Gaussian-orthogonal idealization, although the exact constants in the bounds are not expected to remain unchanged.
