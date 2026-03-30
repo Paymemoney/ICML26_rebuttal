@@ -18,7 +18,7 @@ We now make this bridge more explicit. A practical approximation is to compute f
 
 **Q-6T2: Cross-modal transfer applicability?**
 
-**A:** We expect the mechanism to transfer whenever source and target share an aligned representation carrying common signal. In that sense, cross-modal transfer is conceptually possible, but a formal extension would require additional assumptions on how the modalities are represented and aligned. We therefore view cross-modal transfer as a plausible but currently unproved extension.
+**A:** We now added a preliminary aligned audio-to-text pilot (Table 5 in [supplementary](https://anonymous.4open.science/r/ICML26_rebuttal-8AD4/REBUTTAL_SUPPLEMENTARY.pdf)): source = synthetic speech generated from AG News texts and embedded by a frozen Whisper-medium encoder; target = text embedded by frozen `bert-base-uncased`; transfer is implemented with a lightweight MLP with modality-specific linear adapters and a shared two-layer backbone; source and target train pools are disjoint. In the extreme low-shot regime (2 examples/class), transfer improves over scratch (78.75 $\pm$ 7.10 for full FT, 77.19 $\pm$ 5.38 for frozen transfer, vs.\ 71.25 $\pm$ 7.10 from scratch; 5 seeds). At 4 examples/class the gap largely vanishes. We therefore view cross-modal transfer as plausible when the modalities are strongly aligned by shared semantics, but still not as a general theorem-level extension.
 
 **Q-6T3: Correlated/non-Gaussian noise?**
 
